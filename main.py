@@ -1,20 +1,17 @@
+import os
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
-import os
 
-TOKEN = os.getenv("TOKEN")
+TOKEN = os.environ.get("TOKEN")
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user = update.effective_user
-
     await update.message.reply_text(
-        f"Hello {user.first_name}!\n"
-        f"Your Telegram ID is:\n{user.id}"
+        f"Your Telegram ID is {update.effective_user.id}"
     )
 
 app = ApplicationBuilder().token(TOKEN).build()
 
 app.add_handler(CommandHandler("start", start))
 
-print("Bot running...")
+print("Bot started")
 app.run_polling()
